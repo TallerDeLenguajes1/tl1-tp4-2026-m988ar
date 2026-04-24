@@ -19,6 +19,7 @@ typedef struct Nodo
 
 Nodo *crearNodo(int i);
 void moverNodo(Nodo **realizada, Nodo **pendiente, int id);
+void mostrarTareas(Nodo **realizadas, Nodo **pendientes);
 
 int main()
 {
@@ -48,6 +49,7 @@ int main()
         while (getchar() != '\n')
             ;
     } while (i != 2);
+    mostrarTareas(&tareasRealizadas,&tareasPendientes);
 
     printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
     scanf("%d", &i);
@@ -57,6 +59,7 @@ int main()
         printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
         scanf("%d", &i);
     } while (i != 0);
+    mostrarTareas(&tareasRealizadas,&tareasPendientes);
 
     return 0;
 }
@@ -100,5 +103,29 @@ void moverNodo(Nodo **realizada, Nodo **pendiente, int id)
         auxAnterior = auxActual;
         auxActual = auxActual->Siguiente;
     }
-    printf("\nNo se encontro el id:%d\n", id);
+    printf("\nNo se encontro una tarea con el nro:%d\n", id);
+}
+
+void mostrarTareas(Nodo **realizadas, Nodo **pendientes){
+    Nodo *auxRealizadas = *realizadas;
+    Nodo *auxPendientes = *pendientes;
+    
+    printf("\n\n-----TAREAS REALIZADAS-----\n");
+    while (auxRealizadas != NULL)
+    {
+        printf("\nId de la tarea: %d\n", auxRealizadas->T.TareaID);
+        printf("\nDuracion de la tarea: %d\n", auxRealizadas->T.Duracion);
+        printf("\nDescripcion: %s\n\n", auxRealizadas->T.Descripcion);
+        auxRealizadas = auxRealizadas->Siguiente;
+    }
+    
+    printf("\n\n-----TAREAS PENDIENTES-----\n");
+    while (auxPendientes != NULL)
+    {
+        printf("\nId de la tarea: %d\n", auxPendientes->T.TareaID);
+        printf("\nDuracion de la tarea: %d\n", auxPendientes->T.Duracion);
+        printf("\nDescripcion: %s\n\n", auxPendientes->T.Descripcion);
+        auxPendientes = auxPendientes->Siguiente;
+    }
+    
 }
