@@ -20,6 +20,8 @@ typedef struct Nodo
 Nodo *crearNodo(int i);
 void moverNodo(Nodo **realizada, Nodo **pendiente, int id);
 void mostrarTareas(Nodo **realizadas, Nodo **pendientes);
+void buscarId(Nodo **realizadas, Nodo **pendientes, int id);
+void buscarPalabra(Nodo **realizadas, Nodo **pendientes, char *palabra);
 
 int main()
 {
@@ -128,4 +130,32 @@ void mostrarTareas(Nodo **realizadas, Nodo **pendientes){
         auxPendientes = auxPendientes->Siguiente;
     }
     
+}
+
+void buscarId(Nodo **realizadas, Nodo **pendientes, int id){
+    Nodo *auxRealizadas = *realizadas;
+    Nodo *auxPendientes = *pendientes;
+
+    while (auxPendientes != NULL)
+    {
+        if (auxPendientes->T.TareaID == id)
+        {
+            printf("La tarea de Id %d esta pendiente", id);
+        }
+        auxPendientes = auxPendientes->Siguiente;
+    }
+
+    while (auxRealizadas != NULL)
+    {
+        if (auxRealizadas->T.TareaID == id)
+        {
+            printf("\nLa tarea de Id %d esta realizada\n", id);
+        }
+        auxRealizadas = auxRealizadas->Siguiente;
+    }
+    return;
+}
+
+void buscarPalabra(Nodo **realizadas, Nodo **pendientes, char *palabra){
+
 }
