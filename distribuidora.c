@@ -26,7 +26,8 @@ void buscarPalabra(Nodo **realizadas, Nodo **pendientes, char *palabra);
 int main()
 {
     srand(time(NULL));
-    int i, j;
+    int i, j, id;
+    char clave[MAX];
     j = 0;
     Nodo *tareasPendientes = NULL;
     Nodo *tareasRealizadas = NULL;
@@ -53,16 +54,41 @@ int main()
     } while (i != 2);
     mostrarTareas(&tareasRealizadas,&tareasPendientes);
 
+    //Mover
     printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
     scanf("%d", &i);
-    do
+    while (i != 0)
     {
         moverNodo(&tareasRealizadas, &tareasPendientes, i);
         printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
         scanf("%d", &i);
-    } while (i != 0);
+    } 
     mostrarTareas(&tareasRealizadas,&tareasPendientes);
-
+    //Buscar
+    printf("\nDe que forma quiere buscar una tarea\n1)Por ID\n2)Por palabra clave\n3)Salir\n");
+    scanf("%d", &i);
+    while(getchar() != '\n');
+    while (i != 3)
+    {
+        switch (i)
+        {
+        case 1:
+            printf("\nIngrese el id que desea buscar\n");
+            scanf("%d", &id);
+            while(getchar() != '\n');
+            buscarId(&tareasRealizadas,&tareasPendientes,id);
+            break;
+        case 2:
+            printf("\nIngrese la palabra clave que desea buscar\n");
+            fgets(clave, sizeof(clave), stdin);
+            clave[strcspn(clave, "\n")] = '\0';
+            buscarPalabra(&tareasRealizadas,&tareasPendientes,clave);
+            break;      
+        }
+            printf("\nDe que forma quiere buscar una tarea\n1)Por ID\n2)Por palabra clave\n3)Salir\n");
+            scanf("%d", &i);
+            while(getchar() != '\n');
+    }
     return 0;
 }
 
@@ -140,7 +166,7 @@ void buscarId(Nodo **realizadas, Nodo **pendientes, int id){
     {
         if (auxPendientes->T.TareaID == id)
         {
-            printf("La tarea de Id %d esta pendiente", id);
+            printf("\nLa tarea de Id %d esta pendiente\n", id);
         }
         auxPendientes = auxPendientes->Siguiente;
     }
@@ -157,5 +183,30 @@ void buscarId(Nodo **realizadas, Nodo **pendientes, int id){
 }
 
 void buscarPalabra(Nodo **realizadas, Nodo **pendientes, char *palabra){
+    Nodo *auxRealizadas = *realizadas;
+    Nodo *auxPendientes = *pendientes;
 
+    while (auxPendientes != NULL)
+    {
+        char *verificar = strstr(auxPendientes->T.Descripcion, palabra);
+        if (verificar != NULL)
+        {
+            printf("\nLa tarea cuya descripcion es '%s' esta pendiente\n", auxPendientes->T.Descripcion);
+            return;
+        }
+        auxPendientes = auxPendientes->Siguiente;
+    }
+
+    while (auxRealizadas != NULL)
+    {
+        char *verificar = strstr(auxRealizadas->T.Descripcion, palabra);
+        if (verificar != NULL)
+        {
+            printf("\nLa tarea cuya descripcion es '%s' esta realizada\n", auxRealizadas->T.Descripcion);
+            return;
+        }
+        auxRealizadas = auxRealizadas->Siguiente;
+    }
+    printf("\nNo se encontro la palabra\n");
+    
 }
