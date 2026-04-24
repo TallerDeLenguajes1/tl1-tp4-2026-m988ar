@@ -5,46 +5,100 @@
 
 #define MAX 150
 
-typedef struct Tarea{
-int TareaID;//Numérico autoincremental comenzando en 1000
-char *Descripcion; //
-int Duracion; // entre 10 – 100
+typedef struct Tarea
+{
+    int TareaID;       // Numérico autoincremental comenzando en 1000
+    char *Descripcion; //
+    int Duracion;      // entre 10 – 100
 } Tarea;
-typedef struct Nodo{
-Tarea T;
-struct Nodo *Siguiente;
+typedef struct Nodo
+{
+    Tarea T;
+    struct Nodo *Siguiente;
 } Nodo;
 
-Nodo * crearNodo(int i);
-int main(){
+Nodo *crearNodo(int i);
+void moverNodo(Nodo **realizada, Nodo **pendiente, int id);
+
+int main()
+{
     srand(time(NULL));
     int i, j;
     j = 0;
-    Nodo* tareasPendientes = NULL;
+    Nodo *tareasPendientes = NULL;
+    Nodo *tareasRealizadas = NULL;
 
     printf("\nCreando tarea pendiente\n");
     do
     {
-        Nodo * nuevo = crearNodo(j);
+        Nodo *nuevo = crearNodo(j);
         nuevo->Siguiente = tareasPendientes;
         tareasPendientes = nuevo;
         j++;
         printf("\nDesea crear otra tarea?\n1)Si\n2)No\n");
         scanf("%d", &i);
-        while(getchar() != '\n');
+        if (i != 1 && i != 2)
+        {
+            while (i != 1 && i != 2)
+            {
+                printf("\nSeleccione una opcion valida\n");
+                scanf("%d", &i);
+            }
+        }
+        while (getchar() != '\n')
+            ;
     } while (i != 2);
+
+    printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
+    scanf("%d", &i);
+    do
+    {
+        moverNodo(&tareasRealizadas, &tareasPendientes, i);
+        printf("\nSeleccione por id que tareas desea marcar como realizadas, cuando haya terminado elija 0\n");
+        scanf("%d", &i);
+    } while (i != 0);
+
     return 0;
 }
 
-Nodo * crearNodo(int i){
+Nodo *crearNodo(int i)
+{
     char buff[MAX];
-    Nodo* nuevoNodo = (Nodo *)malloc(sizeof(Nodo));
+    Nodo *nuevoNodo = (Nodo *)malloc(sizeof(Nodo));
     nuevoNodo->Siguiente = NULL;
     nuevoNodo->T.TareaID = 1000 + i;
     printf("Ingrese una descripcion para su tarea\n");
-    fgets(buff, sizeof(buff),stdin);
-    nuevoNodo->T.Descripcion =(char *)malloc(strlen(buff) * sizeof(char) + 1);
+    fgets(buff, sizeof(buff), stdin);
+    nuevoNodo->T.Descripcion = (char *)malloc(strlen(buff) * sizeof(char) + 1);
     strcpy(nuevoNodo->T.Descripcion, buff);
-    nuevoNodo->T.Duracion =  rand()% (100 - 10 + 1) + 10;
+    nuevoNodo->T.Duracion = rand() % (100 - 10 + 1) + 10;
     return nuevoNodo;
+}
+
+void moverNodo(Nodo **realizada, Nodo **pendiente, int id)
+{
+    Nodo *auxActual = *pendiente;
+    Nodo *auxAnterior = NULL;
+
+    while (auxActual != NULL)
+    {
+        if (auxActual->T.TareaID == id)
+        {
+            if (auxAnterior == NULL)
+            {
+                *pendiente = auxActual->Siguiente;
+            }
+            else
+            {
+                auxAnterior->Siguiente = auxActual->Siguiente;
+            }
+            auxActual->Siguiente = *realizada;
+            *realizada = auxActual;
+            printf("\nEl elemento nro %d fue movido\n", id);
+            return;
+        }
+        auxAnterior = auxActual;
+        auxActual = auxActual->Siguiente;
+    }
+    printf("\nNo se encontro el id:%d\n", id);
 }
